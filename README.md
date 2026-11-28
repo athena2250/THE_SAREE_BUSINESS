@@ -1,0 +1,32 @@
+# THE SAREE BUSINESS
+
+A mobile-first lookbook for the Evening and Telugu Bridal collections. The site uses Vinext and a private D1 database. Only the enquiry submission route writes to the database.
+
+## Photography and captions
+
+The photograph catalogue, alt text, captions, and collection copy are in `content/lookbook.ts`. Each photograph has a small and a large WebP file in `public/photos`. Replace both sizes together, keeping their names, or update the catalogue with a new stem and dimensions. The homepage hero uses a separate portrait crop on phones. Use the full photograph for the full-drape views. The collection entrances use editorial crops in `app/globals.css`.
+
+All six photographs are original, AI-generated concept images made with built-in ImageGen and captioned “Design study”. The golden-silk portrait uses a garnet blouse and an oxblood wall in warm sidelight. The Evening sequence follows ink-blue silk with copper concealed in the pleats, from a standing portrait to a step and a close-up of the weave. The Bridal studies show ivory silk with a pomegranate border, first in a morning portrait and then gathered against the bride’s hand.
+
+## Run locally
+
+From this directory, with Node 22.13 or later, install dependencies and build the app.
+
+```sh
+npm ci
+npm run build
+```
+
+For a new local database, apply the initial migration once.
+
+```sh
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_talented_mad_thinker.sql
+```
+
+Run `npm start` to preview the production build or `npm run dev` for development.
+
+## Enquiries
+
+The collection pages carry the selection into `/enquiries`. Only email and collection are required. The optional note accepts Unicode, including Telugu. The optional checkbox records permission for collection updates.
+
+`POST /api/enquiries` validates a request and waits for a D1 write before returning success. Retrying an identical submission uses the same request ID. The table stores the collection as `evening` or `bridal` and records consent in `collection_updates`. Records can be read by the database operator. The site exposes no visitor-facing list of submissions. Local QA records live in the ignored `.wrangler/state` directory. Sites provisions the hosted `DB` binding and applies the SQL migration when deploying.
