@@ -23,7 +23,7 @@ For a new local database, apply the initial migration once.
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_talented_mad_thinker.sql
 ```
 
-Run `npm start` to preview the production build or `npm run dev` for development.
+Run `npm run local` and open [THE SAREE BUSINESS on localhost](http://the-saree-business.localhost:4397). The server listens on your computer's loopback interface. Keep it running while browsing. For development with live reload, use `npm run dev`.
 
 ## Enquiries
 
