@@ -1,22 +1,31 @@
+import type { CSSProperties } from "react";
 import { collections, type Collection } from "@/content/lookbook";
 import { Caption, Photo } from "./Photo";
+import StudyDirectory from "./StudyDirectory";
+import WeaveOpening from "./WeaveOpening";
+import "./collection.css";
 
 export default function CollectionPage({ id }: { id: Collection }) {
   const c = collections[id];
   return <main id="main" className={`collection-page ${id}`}>
-    <div className="wrap">
-      <div className="collection-lead">
-        <div className="collection-copy"><a className="crumb" href="/#collections">All collections</a>
-          <p className="eyebrow"><span />Collection study</p>
-          <h1>{c.name}</h1><p className="lede">{c.introduction}</p><a className="text-link" href="#detail">Look closer</a>
+    <WeaveOpening id={id} />
+    <section id="studies" aria-label={`${c.name} design studies`}>
+      <StudyDirectory id={id} />
+      {c.studies.map(s => <article key={s.id} id={s.id} className={`collection-chapter chapter-${s.id}`} aria-labelledby={`title-${s.id}`}>
+        <div className="chapter-layout wrap">
+          <figure className="chapter-portrait"><Photo id={s.portrait} sizes="(max-width: 720px) 90vw, 40vw" />
+            <figcaption><span>The full drape</span><Caption id={s.portrait} /></figcaption>
+          </figure>
+          <div className="chapter-copy">
+            <p className="eyebrow"><span />{s.type} study</p>
+            <h2 id={`title-${s.id}`}>{s.title}</h2><p className="chapter-description">{s.copy}</p>
+            <ul aria-label="Colour palette" className="yarn-palette">{s.colours.map((colour, i) => <li key={colour}><i aria-hidden="true" style={{ "--yarn": s.swatches[i] } as CSSProperties} />{colour}</li>)}</ul>
+            {"detail" in s && <figure className="chapter-detail"><Photo id={s.detail} sizes="(max-width: 720px) 48vw, 20vw" />
+              <figcaption><span>Mid-step</span><Caption id={s.detail} /></figcaption></figure>}
+          </div>
         </div>
-        <figure className="full-portrait"><Photo id={c.first} priority sizes="(max-width: 720px) 92vw, 42vw" /><figcaption><span>The full drape</span><Caption id={c.first} /></figcaption></figure>
-      </div>
-    </div>
-    <section id="detail" className="collection-detail"><div className="wrap detail-inner">
-      <figure><Photo id={c.second} sizes="(max-width: 720px) 92vw, 51vw" /><figcaption><Caption id={c.second} /></figcaption></figure>
-      <div><h2>{c.detailTitle}</h2><p>{c.detailCopy}</p></div>
-    </div></section>
+      </article>)}
+    </section>
     <section className="collection-end wrap"><p className="eyebrow"><span />In development</p><h2>{id === "evening" ? "Follow the Evening collection." : "Tell us about your ceremony."}</h2>
       <a className="button garnet" href={`/enquiries?collection=${id}`}>{c.action}</a>
     </section>

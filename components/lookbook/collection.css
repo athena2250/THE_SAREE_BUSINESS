@@ -1,0 +1,153 @@
+.collection-page.evening {
+  --scene: #161b27;
+  --thread: #d89e6c;
+  --warp: #a9ade2;
+  --chapter-tint: #eeece5;
+}
+.collection-page.bridal {
+  --scene: #48272a;
+  --thread: #e4b872;
+  --warp: #ffe6b0;
+  --chapter-tint: #f2e8df;
+}
+.weave-opening { background: var(--scene); color: #fff7e9; isolation: isolate; }
+.weave-panel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 34rem;
+  height: min(85svh, 54rem);
+  overflow: hidden;
+  overflow: clip;
+  --woven: 0;
+  --front: 0;
+  --pick: 0;
+}
+.weave-opening[data-motion="weave"] { height: 205svh; min-height: calc(34rem + 105svh); }
+.weave-opening[data-motion="weave"] .weave-panel { position: sticky; top: 0; height: 100svh; }
+[data-motion="weave"] .weave-content { padding-bottom: calc(clamp(4.35rem, 6.2vw, 5.8rem) + 1.25rem); }
+.weave-defs { position: absolute; pointer-events: none; }
+.loom-shot, .cloth-shot, .cloth-shot .photo, .weave-shade { position: absolute; inset: 0; }
+.weave-panel .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 64% 50%; }
+.weave-panel .cloth-shot img { object-position: 58% 55%; }
+.cloth-shot, .crossing-threads, .weave-instruction, .label-cloth { display: none; }
+[data-motion="weave"] .cloth-shot { display: block; }
+.crossing-threads {
+  position: absolute;
+  top: calc(var(--front) * 100%);
+  width: 100%;
+  height: clamp(1.5rem, 4.4vh, 3rem);
+  transform: translateY(-50%);
+  pointer-events: none;
+  background: repeating-linear-gradient(95deg, transparent 0 3px, color-mix(in srgb, var(--warp) 60%, transparent) 3px 4px, transparent 4px 7px),
+              repeating-linear-gradient(0deg, transparent 0 3px, color-mix(in srgb, var(--thread) 85%, transparent) 3px 4px, transparent 4px 6px);
+  mask-image: linear-gradient(transparent, #000 35% 65%, transparent);
+}
+[data-motion="weave"] [data-weaving="true"] .crossing-threads { display: block; }
+.crossing-threads::after {
+  content: "";
+  position: absolute;
+  left: 0; top: 50%;
+  width: calc(var(--pick) * 100%);
+  height: 2px;
+  background: var(--thread);
+  box-shadow: 0 1px 4px #2c160b;
+}
+.weave-shade {
+  background: linear-gradient(90deg, rgba(12,13,18,.91), rgba(17,17,23,.75) 22%, rgba(20,18,24,.18) 65%, transparent 84%),
+              linear-gradient(0deg, rgba(13,11,13,.72), transparent 18%);
+}
+.bridal .weave-shade {
+  background: linear-gradient(90deg, rgba(38,17,18,.92), rgba(43,22,23,.75) 25%, rgba(45,25,20,.14) 67%, transparent 84%),
+              linear-gradient(0deg, rgba(36,19,16,.74), transparent 18%);
+}
+.weave-content {
+  position: relative;
+  width: 100%; max-width: 1720px;
+  margin-inline: auto;
+  padding: clamp(1.4rem, 3vw, 3rem) var(--edge) 1.65rem;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+.back-to-collections, .browse-studies {
+  justify-self: start;
+  display: inline-flex; align-items: center;
+  min-height: 44px; width: fit-content;
+  color: #fff7e9;
+  text-decoration: underline; text-underline-offset: .35em;
+}
+.back-to-collections { font-size: .89rem; }
+.weave-intro { align-self: center; max-width: 45rem; padding-block: 1.8rem; }
+.weave-intro h1 { font-size: clamp(4.5rem, 9vw, 10rem); line-height: .99; }
+.weave-intro p { font-size: clamp(1.04rem, 1.28vw, 1.28rem); line-height: 1.5; max-width: 34ch; margin: 1.3rem 0 .65rem; }
+.browse-studies { font-weight: 600; font-size: .95rem; }
+.weave-legend { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: #fff7e9; }
+.weave-instruction, .weave-label { font-size: .82rem; line-height: 1.35; }
+[data-motion="weave"] .weave-instruction { display: inline-flex; align-items: center; gap: .75rem; }
+.weave-instruction i { width: clamp(2.75rem, 5vw, 5rem); height: 2px; background: #ffffff45; position: relative; }
+.weave-instruction i::after { content: ""; position: absolute; inset: 0; background: var(--thread); transform: scaleX(calc(.06 + var(--woven) * .94)); transform-origin: left; }
+.weave-label { display: flex; align-items: center; gap: .7rem; margin-left: auto; }
+.weave-label .caption { font-size: .75rem; font-weight: 400; letter-spacing: .025em; text-transform: none; border-left: 1px solid #ffffff7a; padding-left: .7rem; }
+[data-motion="weave"] [data-phase="cloth"] .label-loom { display: none; }
+[data-motion="weave"] [data-phase="cloth"] .label-cloth { display: inline; }
+.static-textile { padding-block: 2rem; max-width: 56rem; }
+.static-textile figcaption { color: #fff7e9; }
+[data-motion="weave"] .static-textile { display: none; }
+
+.study-directory { position: sticky; top: 0; z-index: 3; background: var(--paper); border-block: 1px solid var(--rule); }
+.study-directory .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4.1rem; }
+.directory-name { font-family: var(--serif); font-size: 1.45rem; color: var(--garnet); }
+.study-links { display: flex; align-items: center; gap: clamp(1.1rem, 2.8vw, 3rem); }
+.study-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: .94rem; font-weight: 600; }
+.study-links a[aria-current="location"], .study-links a:hover, .study-links a:focus-visible { text-decoration: underline; text-underline-offset: .3em; }
+.collection-chapter { scroll-margin-top: 4.1rem; }
+.chapter-layout {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center;
+  gap: clamp(2rem, 8vw, 9rem); max-width: 1450px;
+  padding-block: clamp(3rem, 6.5vw, 7rem);
+}
+.chapter-portrait { width: min(100%, 33rem); justify-self: center; }
+.chapter-portrait img { aspect-ratio: 2/3; object-fit: contain; }
+.chapter-copy { max-width: 31rem; }
+.chapter-copy h2 { margin-block: .8rem 1.25rem; font-size: clamp(3.2rem, 5.3vw, 6rem); color: var(--garnet); }
+.chapter-description { max-width: 39ch; font-size: clamp(1rem, 1.13vw, 1.14rem); line-height: 1.65; }
+.yarn-palette { list-style: none; display: flex; flex-wrap: wrap; gap: .7rem 1.3rem; margin: 1.5rem 0 0; padding: 0; }
+.yarn-palette li { display: inline-flex; gap: .55rem; align-items: center; font-size: .85rem; color: var(--muted); }
+.yarn-palette i { width: 1.5rem; height: .72rem; background: repeating-linear-gradient(102deg, #ffffff24 0 1px, transparent 1px 3px), var(--yarn); }
+.chapter-detail { width: clamp(9rem, 18vw, 15rem); margin-top: 2rem; }
+.chapter-detail figcaption { font-size: .8rem; }
+.chapter-mangalagiri { background: var(--chapter-tint); }
+.chapter-mangalagiri .chapter-layout { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.chapter-mangalagiri .chapter-copy { grid-row: 1; grid-column: 1; justify-self: center; }
+.chapter-mangalagiri .chapter-portrait { grid-row: 1; grid-column: 2; }
+.collection-page .collection-end { border-top: 1px solid var(--rule); }
+
+@media (max-width: 720px) {
+  .weave-panel { height: 80svh; min-height: 30rem; }
+  .weave-opening[data-motion="weave"] { height: 185svh; min-height: calc(30rem + 85svh); }
+  .weave-content { padding-top: .6rem; padding-bottom: 1.05rem; }
+  .weave-intro { align-self: end; padding-block: 2rem 1rem; }
+  .weave-intro h1 { font-size: clamp(3.5rem, 11vw, 5.6rem); }
+  .weave-intro p { max-width: 32ch; margin: .8rem 0 .25rem; }
+  .weave-panel .loom-shot img { object-position: 72% 40%; }
+  .bridal .weave-panel .loom-shot img { object-position: 77% 40%; }
+  .weave-shade, .bridal .weave-shade { background: linear-gradient(0deg, #181216ed 0%, #1c171bec 22%, #1c171bae 43%, transparent 72%), linear-gradient(180deg, #160f148a, transparent 20%); }
+  .weave-legend { flex-wrap: wrap; row-gap: .45rem; }
+  .weave-instruction, .weave-label { font-size: .75rem; }
+  .weave-instruction i { width: 1.65rem; }
+  .weave-label { gap: .45rem; }
+  .weave-label .caption { padding-left: .45rem; }
+  .directory-name { display: none; }
+  .study-directory .wrap { justify-content: center; min-height: 3.4rem; }
+  .study-links { width: 100%; justify-content: space-between; gap: .45rem; }
+  .study-links a { font-size: .89rem; }
+  .collection-chapter { scroll-margin-top: 3.4rem; }
+  .chapter-layout, .chapter-mangalagiri .chapter-layout { display: flex; flex-direction: column; align-items: stretch; gap: 1.7rem; }
+  .chapter-portrait { align-self: center; }
+  .chapter-copy { max-width: 33rem; width: 100%; align-self: center; }
+  .chapter-copy h2 { margin-block: .55rem .8rem; font-size: clamp(2.7rem, 9vw, 4rem); }
+  .chapter-detail { width: min(56%, 15rem); margin-left: auto; }
+}
+@media (max-height: 500px) {
+  .weave-panel { height: auto; min-height: 25rem; }
+}

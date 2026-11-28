@@ -31,6 +31,36 @@ export const photos = {
     alt: "The bride’s fingers gather an ivory pallu edged in pomegranate red and fine gold stripes.",
     caption: "Design study",
   },
+  eveningLoom: {
+    stem: "evening-loom", width: 1536, height: 864, smallWidth: 800,
+    alt: "A wooden shuttle with copper thread rests on ink-blue warp stretched across a loom.",
+    caption: "Design study",
+  },
+  bridalLoom: {
+    stem: "bridal-loom", width: 1536, height: 864, smallWidth: 800,
+    alt: "Ivory warp meets a pomegranate-red border beneath the reed of a wooden loom.",
+    caption: "Design study",
+  },
+  eveningCotton: {
+    stem: "evening-mangalagiri", width: 1024, height: 1536, smallWidth: 640,
+    alt: "Full-length portrait of a deep peacock-teal cotton saree with a slim gold border in evening light.",
+    caption: "Design study",
+  },
+  eveningSilk: {
+    stem: "evening-kanchipuram", width: 1024, height: 1536, smallWidth: 640,
+    alt: "A plum silk saree with small gold motifs, a broad marigold border and a striped pallu.",
+    caption: "Design study",
+  },
+  bridalCotton: {
+    stem: "bridal-mangalagiri", width: 1024, height: 1536, smallWidth: 640,
+    alt: "A bride in a plain turmeric cotton saree with a fine garnet-and-gold edge, standing in a sunlit courtyard.",
+    caption: "Design study",
+  },
+  bridalSilk: {
+    stem: "bridal-kanchipuram", width: 1024, height: 1536, smallWidth: 640,
+    alt: "A bride in jewel-green silk with a deep crimson and antique-gold pallu, shown from head to hem.",
+    caption: "Design study",
+  },
 };
 export type PhotoKey = keyof typeof photos;
 
@@ -38,17 +68,37 @@ export const collections = {
   evening: {
     name: "Evening", url: "/collections/evening", photo: "standing",
     cardCopy: "Ink blue, with copper inside the pleats.",
-    introduction: "An ink-blue saree for the hours after dusk. Its quiet silhouette changes as you walk.",
-    first: "standing", second: "step", detailTitle: "Colour in motion",
-    detailCopy: "A band of copper sits inside the front pleats. It appears for a moment as the folds open mid-step.",
+    loom: "eveningLoom", textile: "weave", textileLabel: "Inside the copper fold",
+    introduction: "Follow a copper thread through ink-blue silk, then explore three sarees for the evening.",
+    studies: [
+      { id: "original", type: "Original", title: "Copper in the pleats", portrait: "standing", detail: "step",
+        copy: "At rest, the front pleats fall in an unbroken column of ink blue. One step opens a flash of copper between them.",
+        colours: ["Ink blue", "Copper"], swatches: ["#202338", "#ac673d"] },
+      { id: "mangalagiri", type: "Mangalagiri", title: "Peacock cotton", portrait: "eveningCotton",
+        copy: "A Mangalagiri-inspired study in fine cotton. The open teal field gives the eye room to follow a narrow zari border from the shoulder to the hem.",
+        colours: ["Peacock teal", "Old gold"], swatches: ["#155054", "#ad8e55"] },
+      { id: "kanchipuram", type: "Kanchipuram", title: "Plum at dusk", portrait: "eveningSilk",
+        copy: "This study draws on the contrast between body and border in Kanchipuram silk. Small gold motifs punctuate the plum field. The marigold pallu falls in broad stripes.",
+        colours: ["Plum", "Marigold"], swatches: ["#57263a", "#bb7b29"] },
+    ],
     action: "Notify me about Evening",
   },
   bridal: {
     name: "Telugu Bridal", url: "/collections/telugu-bridal", photo: "hand",
     cardCopy: "Ivory silk edged in pomegranate red.",
-    introduction: "Ivory silk in morning light. A pomegranate border follows the drape from the shoulder to the floor.",
-    first: "bridal", second: "hand", detailTitle: "At the bride’s hand",
-    detailCopy: "For a family that dresses the bride in ivory and red for the tying of the mangalsutram, a fine gold line traces the pallu as it rests in her hand. We welcome other family colours and customs as the collection develops.",
+    loom: "bridalLoom", textile: "hand", textileLabel: "The border in her hand",
+    introduction: "Follow a red border from loom to hand, then explore three sarees for a morning ceremony.",
+    studies: [
+      { id: "original", type: "Original", title: "Ivory for the vows", portrait: "bridal",
+        copy: "For a family that chooses ivory and red for the tying of the mangalsutram, a fine gold line follows the pomegranate border into the bride’s hand.",
+        colours: ["Warm ivory", "Pomegranate"], swatches: ["#e4d2ad", "#943137"] },
+      { id: "mangalagiri", type: "Mangalagiri", title: "Turmeric morning", portrait: "bridalCotton",
+        copy: "Morning light brings out the grain of a plain turmeric cotton body. In this Mangalagiri-inspired study, a slim garnet-and-gold edge outlines each turn of the drape.",
+        colours: ["Turmeric", "Garnet"], swatches: ["#ce8f25", "#792e3b"] },
+      { id: "kanchipuram", type: "Kanchipuram", title: "Green and crimson", portrait: "bridalSilk",
+        copy: "A crimson pallu crosses a jewel-green silk body. This Kanchipuram-inspired study plays with the scale of the zari, from a fine gold lattice to a broad ceremonial border.",
+        colours: ["Jewel green", "Crimson"], swatches: ["#284e3e", "#902c3b"] },
+    ],
     action: "Enquire about Bridal",
   },
 } as const;
